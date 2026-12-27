@@ -109,7 +109,26 @@ function toggle(k,i){let x=data[k].find(x=>x.id===i);if(x){x.done=!x.done;save()
 function renderTasks(){let active=data.tasks.filter(x=>!x.done),done=data.tasks.filter(x=>x.done);$('taskList').innerHTML='';renderItems('tasks','taskList','You are all caught up.');$('completedTasks').innerHTML='';let old=data.tasks;data.tasks=done;renderItems('tasks','completedTasks','Completed tasks will appear here.');data.tasks=old;let n=done.length,total=old.length;$('taskProgress').textContent=`${n} of ${total} complete`;$('taskBar').style.width=(total?n/total*100:0)+'%';$('taskCount').textContent=active.length;$('doneCount').textContent=n;
 let todays=active.filter(x=>!x.due||x.due<=iso(today));$('todayTasks').innerHTML=todays.slice(0,5).map(x=>`<div class="item"><input type="checkbox" onchange="toggle('tasks','${x.id}')"><div class="itemmain"><div class="itemtitle">${esc(x.name)}</div><div class="itemmeta">${x.due?'Due '+fmt(x.due):'No due date'} · ${esc(x.priority||'Normal')}</div></div></div>`).join('')||'<div class="empty">No tasks due today. Enjoy the breathing room.</div>'}
 function render(){renderCalendar();renderTasks();renderItems('chores','choreList','No chores added yet.');renderItems('goals','goalList','No goals added yet.');renderNotes();let ev=data.events.filter(e=>e.date>=iso(today)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);$('upcoming').innerHTML=ev.map(e=>`<div class="item"><div class="itemmain"><div class="itemtitle">${esc(e.name)}</div><div class="itemmeta">${fmt(e.date)} · ${e.time||'Time not set'}</div></div></div>`).join('')||'<div class="empty">No upcoming events yet.</div>';$('eventCount').textContent=data.events.filter(e=>e.date===iso(today)).length;renderMeals()}
-$('eventForm').onsubmit=e=>{e.preventDefault();data.events.push({id:id(),name:$('eventName').value.trim(),date:$('eventDate').value,time:$('eventTime').value});e.target.reset();$('eventDate').value=selected;save()};
+$('eventForm').onsubmit=e=>{
+e.preventDefault();
+const start=$('eventDate').value;
+const end=$('eventEndDate').value||start;
+if(end<start){
+alert('The end date cannot be before the start date.');
+return;
+}
+data.events.push({
+id:id(),
+name:$('eventName').value.trim(),
+date:start,
+endDate:end,
+time:$('eventTime').value,
+repeat:$('eventRepeat').value
+});
+e.target.reset();
+$('eventDate').value=selected;
+save();
+};
 $('taskForm').onsubmit=e=>{e.preventDefault();data.tasks.push({id:id(),name:$('taskName').value.trim(),due:$('taskDue').value,priority:$('taskPriority').value,done:false});e.target.reset();save()};
 $('choreForm').onsubmit=e=>{e.preventDefault();data.chores.push({id:id(),name:$('choreName').value.trim(),meta:$('choreRepeat').value+( $('choreDate').value?' · '+fmt($('choreDate').value):''),done:false});e.target.reset();save()};
 $('goalForm').onsubmit=e=>{e.preventDefault();data.goals.push({id:id(),name:$('goalName').value.trim(),meta:$('goalKind').value+( $('goalDate').value?' · '+fmt($('goalDate').value):''),done:false});e.target.reset();save()};
