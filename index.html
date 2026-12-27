@@ -43,7 +43,29 @@ footer{text-align:center;color:#aaa;font-size:10px;padding:16px 0 0}
 <div class="grid"><div class="card"><div class="cardhead"><h3>Monthly calendar</h3><button class="btn light small" onclick="showTab('calendar')">Open calendar</button></div><div id="miniCalendar"></div></div><div class="card"><div class="cardhead"><h3>Today's focus</h3><span class="sub" id="focusDate"></span></div><div id="todayTasks" class="list"></div><button class="btn light" style="margin-top:12px" onclick="showTab('tasks')">Manage tasks</button></div></div>
 <div class="card"><div class="cardhead"><h3>Coming up</h3><button class="btn ghost small" onclick="showTab('calendar')">View all</button></div><div id="upcoming" class="list"></div></div>
 </section>
-<section class="panel" id="calendar"><div class="card"><div class="cardhead"><h3>Calendar</h3><div class="monthnav"><button class="iconbtn" id="prevMonth">‹</button><strong id="monthTitle"></strong><button class="iconbtn" id="nextMonth">›</button></div></div><div id="fullCalendar"></div><div class="divider"></div><h3 id="selectedTitle" style="margin-top:15px">Selected day</h3><div id="dayEvents" class="list"></div><h3 style="margin-top:18px">Add an event</h3><form id="eventForm"><label class="fieldlabel">Event title</label><input class="field" id="eventName" required placeholder="Appointment, birthday, reminder..."><div class="formrow"><div style="flex:1"><label class="fieldlabel">Date</label><input class="field" id="eventDate" type="date" required></div><div style="flex:1"><label class="fieldlabel">Time</label><input class="field" id="eventTime" type="time"></div></div><button class="btn">Save event</button></form></div></section>
+<section class="panel" id="calendar"><div class="card"><div class="cardhead"><h3>Calendar</h3><div class="monthnav"><button class="iconbtn" id="prevMonth">‹</button><strong id="monthTitle"></strong><button class="iconbtn" id="nextMonth">›</button></div></div><div id="fullCalendar"></div><div class="divider"></div><h3 id="selectedTitle" style="margin-top:15px">Selected day</h3><div id="dayEvents" class="list"></div><h3 style="margin-top:18px">Add an event</h3><form id="eventForm"><label class="fieldlabel">Event title</label><input class="field" id="eventName" required placeholder="Appointment, birthday, reminder..."><div class="formrow">
+<div style="flex:1">
+<label class="fieldlabel">Start date</label>
+<input class="field" id="eventDate" type="date" required>
+</div>
+<div style="flex:1">
+<label class="fieldlabel">End date</label>
+<input class="field" id="eventEndDate" type="date">
+</div>
+</div>
+<div class="formrow">
+<div style="flex:1">
+<label class="fieldlabel">Time</label>
+<input class="field" id="eventTime" type="time">
+</div>
+<div style="flex:1">
+<label class="fieldlabel">Repeat</label>
+<select class="field" id="eventRepeat">
+<option value="none">Does not repeat</option>
+<option value="yearly">Every year</option>
+</select>
+</div>
+</div>div <button class="btn">Save event</button></form></div></section>
 <section class="panel" id="tasks"><h2 class="sectiontitle">Your tasks</h2><p class="sectiondesc">Capture what needs doing, then celebrate each completed step.</p><div class="card"><form id="taskForm"><input class="field" id="taskName" required placeholder="What needs to get done?"><div class="formrow"><input class="field" id="taskDue" type="date"><select class="field" id="taskPriority"><option>Normal</option><option>Important</option><option>Urgent</option></select></div><button class="btn">Add task</button></form></div><div class="card"><div class="cardhead"><h3>To do</h3><span class="sub" id="taskProgress"></span></div><div class="progress"><span id="taskBar"></span></div><div id="taskList" class="list"></div></div><div class="card"><h3>Completed</h3><div id="completedTasks" class="list"></div></div></section>
 <section class="panel" id="meals"><h2 class="sectiontitle">Meal planner</h2><p class="sectiondesc">A simple place to think ahead about the week.</p><div class="card"><div class="cardhead"><h3 id="mealWeek"></h3><button class="btn ghost small" id="clearMeals">Clear week</button></div><div id="mealGrid" class="meals"></div></div></section>
 <section class="panel" id="chores"><h2 class="sectiontitle">Home & chores</h2><p class="sectiondesc">Break household responsibilities into manageable steps.</p><div class="card"><form id="choreForm"><input class="field" id="choreName" required placeholder="Add a chore or household task"><div class="formrow"><select class="field" id="choreRepeat"><option>One-time</option><option>Daily</option><option>Weekly</option></select><input class="field" id="choreDate" type="date"></div><button class="btn">Add chore</button></form></div><div class="card"><h3>Chore chart</h3><div id="choreList" class="list"></div></div></section>
