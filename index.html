@@ -83,7 +83,21 @@ function showTab(name){document.querySelectorAll('.panel').forEach(p=>p.classLis
 $('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
 $('todayLabel').textContent=today.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 $('welcomeDate').textContent=today.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'.';
-$('focusDate').textContent=fmt(iso(today));
+$('focusDate').textContent=fmt(iso(today));function occursOn(e,key){
+  const startMonthDay=e.date.slice(5);
+  const endMonthDay=(e.endDate||e.date).slice(5);
+  if(e.repeat==="yearly"){
+    const year=Number(key.slice(0,4));
+    for(let y=year-1;y<=year;y++){
+      const start=y+"-"+startMonthDay;
+      const endYear=endMonthDay<startMonthDay?y+1:y;
+      const end=endYear+"-"+endMonthDay;
+      if(key>=start&&key<=end)return true;
+    }
+    return false;
+  }
+  return key>=e.date&&key<=(e.endDate||e.date);
+}
 function calendarHTML(target){let y=target.getFullYear(),m=target.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),out='<div class="calendar">'+['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('');for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=iso(d),has=data.events.some(e=>e.date===key);out+=`<button class="day ${d.getMonth()!==m?'dim':''} ${key===selected?'selected':''} ${key===iso(today)?'today':''}" data-date="${key}">${d.getDate()}${has?'<i class="dot"></i>':''}</button>`}return out+'</div>'}
 function renderCalendar(){ $('monthTitle').textContent=viewMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('miniCalendar').innerHTML=calendarHTML(viewMonth);$('fullCalendar').innerHTML=calendarHTML(viewMonth);document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{selected=b.dataset.date;renderCalendar()});$('selectedTitle').textContent=fmt(selected);let ev=data.events.filter(e=>e.date===selected).sort((a,b)=>(a.time||'').localeCompare(b.time||''));$('dayEvents').innerHTML=ev.length?ev.map(e=>`<div class="item"><div class="itemmain"><div class="itemtitle">${esc(e.name)}</div><div class="itemmeta">${e.time||'Time not set'}</div></div><button class="btn ghost small" onclick="del('events','${e.id}')">Delete</button></div>`).join(''):'<div class="empty">Nothing scheduled for this day.</div>'; $('eventDate').value=selected}
 $('prevMonth').onclick=()=>{viewMonth.setMonth(viewMonth.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{viewMonth.setMonth(viewMonth.getMonth()+1);renderCalendar()};
